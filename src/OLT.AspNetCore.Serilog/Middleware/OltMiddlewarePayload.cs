@@ -4,6 +4,7 @@ using System.IO;
 using System.Linq;
 using System.Threading.Tasks;
 using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Http.Extensions;
 using Microsoft.Extensions.Options;
 using OLT.Core;
 using Serilog;
@@ -24,7 +25,8 @@ namespace OLT.Logging.Serilog
         public async Task InvokeAsync(HttpContext context, RequestDelegate next)
         {
             Guid uid = Guid.NewGuid();
-            var requestUri = $"{context.Request.Scheme}//{context.Request.Host}{context.Request.Path}{context.Request.QueryString}";
+            //var requestUri = $"{context.Request.Scheme}//{context.Request.Host}{context.Request.Path}{context.Request.QueryString}";
+            var requestUri = context.Request.GetDisplayUrl();
             var requestBodyText = await FormatRequestAsync(context.Request, _options.BodyPayloadLimit);
             var logLevel = LogEventLevel.Debug;
 
